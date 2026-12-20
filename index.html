@@ -3,29 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShadowHorn — Free Open-Source OSINT &amp; Threat Intelligence Platform</title>
-  <meta name="description" content="ShadowHorn is a free, self-hosted, open-source OSINT and Cyber Threat Intelligence (CTI) platform combining 8 OSINT collectors, 6 CTI feeds, AI entity correlation, interactive graphs, and executive reporting." />
-  <meta name="keywords" content="ShadowHorn, OSINT, Open Source Intelligence, Cyber Threat Intelligence, CTI, OSINT tool, OSINT platform, threat hunting, VirusTotal, Shodan, AbuseIPDB, AlienVault OTX, AI correlation, Docker, cybersecurity" />
+  <title>ShadowHorn — Open-Source OSINT &amp; Cyber Threat Intelligence Platform</title>
+  <meta name="description" content="ShadowHorn is a free, self-hosted, open-source OSINT and Cyber Threat Intelligence (CTI) platform combining 8 OSINT collectors, 6 CTI feeds, AI correlation (OpenRouter &amp; offline FLAN), Cytoscape graphs, and dark-themed PDF reports." />
+  <meta name="keywords" content="ShadowHorn, OSINT, Open Source Intelligence, Cyber Threat Intelligence, CTI, OSINT platform, OSINT framework, threat hunting, IOC lookup, VirusTotal, Shodan, AbuseIPDB, AlienVault OTX, abuse.ch, NVD CVE, Cytoscape graph, AI OSINT, Docker, cybersecurity" />
   <meta name="author" content="ShadowHorn-io" />
   <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#050811" />
   <link rel="canonical" href="https://shadowhorn-io.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ShadowHorn" />
   <meta property="og:title" content="ShadowHorn — Open-Source OSINT &amp; Threat Intelligence Platform" />
-  <meta property="og:description" content="Automate multi-source OSINT collection across 8 platforms, enrich IOCs with 6 CTI feeds, and correlate intelligence with AI into interactive graphs and executive reports." />
+  <meta property="og:description" content="Automate OSINT collection across 8 platforms, enrich IOCs across 6 CTI feeds, correlate with cloud or offline AI, and export dark-themed PDF executive reports." />
   <meta property="og:url" content="https://shadowhorn-io.github.io/" />
   <meta property="og:image" content="https://shadowhorn-io.github.io/og-image.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
-  <meta property="og:image:alt" content="ShadowHorn Open-Source OSINT &amp; Threat Intelligence Platform" />
+  <meta property="og:image:alt" content="ShadowHorn Open-Source OSINT and Threat Intelligence Platform" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ShadowHorn — Open-Source OSINT &amp; Threat Intelligence Platform" />
-  <meta name="twitter:description" content="Free, self-hosted OSINT &amp; CTI platform with 8 OSINT collectors, 6 threat intel feeds, AI correlation, and Docker Compose deployment." />
+  <meta name="twitter:description" content="Free, self-hosted OSINT &amp; CTI platform with 8 OSINT collectors, 6 CTI feeds, AI correlation, interactive Cytoscape graphs, and Docker Compose deployment." />
   <meta name="twitter:image" content="https://shadowhorn-io.github.io/og-image.png" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
 
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
@@ -43,7 +52,8 @@
         "downloadUrl": "https://github.com/ShadowHorn-io/ShadowHorn/releases/tag/v1.0.0",
         "codeRepository": "https://github.com/ShadowHorn-io/ShadowHorn",
         "image": "https://shadowhorn-io.github.io/og-image.png",
-        "description": "Free, open-source OSINT and Cyber Threat Intelligence (CTI) platform that automates data collection across 8 OSINT sources and 6 CTI feeds, then uses AI to correlate signals into interactive graphs and executive reports.",
+        "screenshot": "https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/Dashboard.png",
+        "description": "Free, self-hosted, open-source OSINT and Cyber Threat Intelligence (CTI) platform combining 8 OSINT collectors, 6 threat intelligence feeds, cloud or offline AI correlation, Cytoscape entity graphs, and PDF executive reports.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -59,6 +69,7 @@
         "@type": "Organization",
         "name": "ShadowHorn",
         "url": "https://shadowhorn-io.github.io/",
+        "logo": "https://shadowhorn-io.github.io/favicon.svg",
         "sameAs": [
           "https://github.com/ShadowHorn-io",
           "https://github.com/ShadowHorn-io/ShadowHorn",
@@ -68,542 +79,793 @@
     ]
   }
   </script>
-
-  <style>
-    :root {
-      --bg: #090d16;
-      --bg-elevated: #0f172a;
-      --bg-card: rgba(15, 23, 42, 0.78);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-accent: rgba(6, 182, 212, 0.4);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --cyan: #06b6d4;
-      --indigo: #6366f1;
-      --emerald: #10b981;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(6, 182, 212, 0.16), transparent),
-        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(99, 102, 241, 0.14), transparent),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Nav */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 13, 22, 0.8);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--indigo));
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn:hover { transform: translateY(-1px); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--indigo));
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.25);
-    }
-
-    .btn-secondary {
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover { border-color: var(--border-accent); }
-
-    /* Hero */
-    .hero {
-      padding: 72px 0 48px;
-      text-align: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      max-width: 860px;
-      margin: 0 auto 20px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #22d3ee, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      max-width: 720px;
-      margin: 0 auto 30px;
-      font-size: 1.12rem;
-      color: var(--text-muted);
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 42px;
-    }
-
-    .hero-visual {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-      background: var(--bg-elevated);
-    }
-
-    .hero-visual img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Sections */
-    section { padding: 64px 0; }
-
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 42px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .section-head p { color: var(--text-muted); font-size: 1.02rem; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .card h3 {
-      font-size: 1.06rem;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-
-    .card p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--cyan);
-      margin-bottom: 8px;
-    }
-
-    /* Screenshots */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 22px;
-    }
-
-    .shot {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .shot img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #0b1120;
-    }
-
-    .shot figcaption {
-      padding: 14px 18px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-    }
-
-    /* Quick Start */
-    .code-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #050810;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .code-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: rgba(15, 23, 42, 0.85);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .copy-btn {
-      background: rgba(6, 182, 212, 0.14);
-      color: #67e8f9;
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      border-radius: 7px;
-      padding: 5px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    pre {
-      padding: 20px 22px;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.94rem;
-      color: #e2e8f0;
-      line-height: 1.7;
-    }
-
-    .video-wrap {
-      max-width: 800px;
-      margin: 34px auto 0;
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .video-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Stack badges */
-    .stack {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .stack span {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: #cbd5e1;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-links a:hover { color: var(--text); }
-
-    @media (max-width: 700px) {
-      .nav-links { display: none; }
-      .hero { padding-top: 44px; }
-    }
-  </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-        <span class="brand-dot" aria-hidden="true"></span>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./" aria-label="ShadowHorn Home">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+          <path d="M16 14C12 18 11 25 16 30L18 28C16 24 16.5 20 19 17L16 14Z" fill="url(#nav-grad)"/>
+          <path d="M48 14C52 18 53 25 48 30L46 28C48 24 47.5 20 45 17L48 14Z" fill="url(#nav-grad)"/>
+          <path d="M32 14L48 21V33C48 43.5 41 51.5 32 55C23 51.5 16 43.5 16 33V21L32 14Z" stroke="url(#nav-grad)" stroke-width="3.2" stroke-linejoin="round" fill="#0d1526"/>
+          <path d="M32 22V47M24 27L32 23L40 27" stroke="url(#nav-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="34" r="3" fill="#22d3ee"/>
+        </svg>
         <span>ShadowHorn</span>
+        <span class="brand-badge">v1.0.0</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#osint">OSINT Sources</a>
-        <a href="#cti">Threat Intel</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#quickstart">Quick Start</a>
-        <a href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">Discord</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#platform">Platform</a>
+        <a href="#sources">Sources</a>
+        <a href="#pipeline">Workflow</a>
+        <a href="#ai">AI Engine</a>
+        <a href="#deploy">Deploy</a>
+        <a href="docs.html">Docs</a>
       </nav>
-      <a class="btn btn-primary" href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">
-        GitHub ★
-      </a>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">Discord</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">
+          <span>Star on GitHub</span>
+          <span class="star-pill">★ <span data-gh-stars>15</span></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#platform">Platform Explorer</a>
+      <a href="#sources">14 OSINT &amp; CTI Sources</a>
+      <a href="#pipeline">Workflow &amp; Simulator</a>
+      <a href="#ai">AI Correlation Engine</a>
+      <a href="#deploy">Quick Start &amp; API Keys</a>
+      <a href="docs.html">Full Documentation</a>
+      <a href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">Join Shadow HNR Discord</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="pill">v1.0.0 • MIT Licensed • Free &amp; Self-Hosted</div>
-        <h1>Open-Source <span class="gradient-text">OSINT &amp; Threat Intelligence</span> Platform</h1>
-        <p>
-          ShadowHorn automates multi-source OSINT collection across 8 platforms, enriches IOCs across 6 Cyber Threat Intelligence feeds, and uses AI to correlate signals into interactive graphs and executive-ready reports.
+    <!-- Hero -->
+    <section class="hero" id="platform">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <a class="eyebrow" href="https://github.com/ShadowHorn-io/ShadowHorn/releases/tag/v1.0.0" target="_blank" rel="noopener">
+          <span class="eyebrow-tag">NEW v1.0.0</span>
+          <span>MIT-Licensed • Self-Hosted OSINT + CTI + AI Graph Platform →</span>
+        </a>
+
+        <h1>
+          Turn Fragmented <span class="gradient-text">OSINT &amp; Threat Intel</span> Into Actionable Graphs.
+        </h1>
+
+        <p class="hero-sub">
+          ShadowHorn unifies <strong>8 automated OSINT collectors</strong>, <strong>6 Cyber Threat Intelligence feeds</strong>, and <strong>cloud or 100% offline AI correlation</strong> inside one self-hosted platform — complete with Cytoscape node graphs and dark-themed executive PDF reports.
         </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">
-            View on GitHub
-          </a>
-          <a class="btn btn-secondary" href="#quickstart">
-            Deploy with Docker
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/ShadowHorn-io/ShadowHorn/releases/tag/v1.0.0" target="_blank" rel="noopener">
-            Release v1.0.0
-          </a>
-          <a class="btn btn-secondary" href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">
-            Join Discord
-          </a>
-        </div>
-        <div class="hero-visual">
-          <img src="og-image.png" alt="ShadowHorn Open-Source OSINT and Threat Intelligence Platform banner" width="1280" height="640" />
-        </div>
-        <div class="stack" aria-label="Technology Stack">
-          <span>Python 3.13 &amp; Flask</span>
-          <span>React 19 &amp; Vite 7</span>
-          <span>MongoDB 7</span>
-          <span>Docker Compose</span>
-          <span>OpenRouter &amp; Local FLAN AI</span>
-          <span>Free-Tier API Friendly</span>
-        </div>
-      </div>
-    </section>
 
-    <section id="osint">
-      <div class="container">
-        <div class="section-head">
-          <h2>8 Automated OSINT Collectors</h2>
-          <p>Run Complete Profiling or Selective Profiling across social media, developer footprints, search engines, and breach indicators from a single investigation workspace.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#deploy">Deploy with Docker</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">
+            View Source on GitHub (★ <span data-gh-stars>15</span>)
+          </a>
+          <a class="btn btn-ghost btn-lg" href="docs.html">Read Documentation</a>
         </div>
-        <div class="grid">
-          <article class="card"><span class="tag">Code Intel</span><h3>GitHub</h3><p>Repositories, stars, followers, commit metadata, and developer activity graphs.</p></article>
-          <article class="card"><span class="tag">Social</span><h3>Twitter / X</h3><p>Public profile metadata, handles, bios, and recent timeline activity.</p></article>
-          <article class="card"><span class="tag">Community</span><h3>Reddit</h3><p>User submissions, comments, subreddits, and account karma profiling.</p></article>
-          <article class="card"><span class="tag">Publishing</span><h3>Medium</h3><p>Author profiles, published articles, and topical footprint discovery.</p></article>
-          <article class="card"><span class="tag">Developer</span><h3>StackOverflow</h3><p>Questions, answers, reputation, and technical skill attribution.</p></article>
-          <article class="card"><span class="tag">Social</span><h3>Snapchat</h3><p>Public profile metadata and cross-platform handle correlation.</p></article>
-          <article class="card"><span class="tag">Search</span><h3>DuckDuckGo</h3><p>Automated search discovery and dork-style OSINT context enrichment.</p></article>
-          <article class="card"><span class="tag">Exposure</span><h3>BreachDirectory</h3><p>Breach indicators and exposed credential correlation for risk triage.</p></article>
-        </div>
-      </div>
-    </section>
 
-    <section id="cti">
-      <div class="container">
-        <div class="section-head">
-          <h2>6 Threat Intelligence (CTI) Feeds</h2>
-          <p>Enrich IPs, domains, URLs, file hashes, and CVEs alongside your OSINT investigations with unified IOC triage.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><span class="tag">Malware &amp; Hash</span><h3>VirusTotal</h3><p>Multi-engine malware detection, URL scanning, and file hash reputation across 60+ AV engines.</p></article>
-          <article class="card"><span class="tag">Attack Surface</span><h3>Shodan</h3><p>Open ports, exposed services, banners, vulnerabilities, and geolocation for IPs and domains.</p></article>
-          <article class="card"><span class="tag">IP Reputation</span><h3>AbuseIPDB</h3><p>Abuse confidence scores, historical reports, ISP, and geolocation enrichment.</p></article>
-          <article class="card"><span class="tag">Threat Pulses</span><h3>AlienVault OTX</h3><p>Community-sourced threat pulses, malware associations, and indicator context.</p></article>
-          <article class="card"><span class="tag">Malware Feeds</span><h3>abuse.ch</h3><p>Unified ThreatFox, URLhaus, and MalwareBazaar lookups for malware families and malicious URLs.</p></article>
-          <article class="card"><span class="tag">Vulnerabilities</span><h3>NVD / CVE</h3><p>Vulnerability descriptions, CVSS severity scoring, and affected product intelligence.</p></article>
-        </div>
-      </div>
-    </section>
+        <button class="hero-cmd-hint" id="heroCopyCmd" type="button" title="Copy Docker quick start command">
+          <span class="prompt">$</span>
+          <span>git clone https://github.com/ShadowHorn-io/ShadowHorn.git &amp;&amp; docker compose up -d</span>
+          <span class="copy-status" style="color: var(--cyan);">Click to copy</span>
+        </button>
 
-    <section id="workflow">
-      <div class="container">
-        <div class="section-head">
-          <h2>AI Correlation, Graphs &amp; Executive Reports</h2>
-          <p>Resolve identities across platforms, remove noise with Deep Clean Mode, and visualize hidden relationships using OpenRouter free-tier models or local FLAN models.</p>
-        </div>
-        <div class="showcase-grid">
-          <figure class="shot">
-            <img src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/Dashboard.png" alt="ShadowHorn real-time OSINT dashboard" loading="lazy" />
-            <figcaption><strong>Real-Time Dashboard</strong> — Monitor active collectors, database metrics, and investigation targets.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/Workflow.png" alt="ShadowHorn collection to AI correlation workflow diagram" loading="lazy" />
-            <figcaption><strong>End-to-End Pipeline</strong> — Collect across 8 OSINT + 6 CTI sources, correlate with AI, and export executive reports.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="quickstart">
-      <div class="container">
-        <div class="section-head">
-          <h2>Deploy in Minutes with Docker Compose</h2>
-          <p>ShadowHorn runs self-hosted on your own infrastructure with zero licensing fees and free-tier API support.</p>
-        </div>
-        <div class="code-box">
-          <div class="code-bar">
-            <span>Quick Start (Bash / Shell)</span>
-            <button class="copy-btn" type="button" id="copyCmd">Copy</button>
+        <!-- Interactive 7-Screen Product Explorer -->
+        <div class="product-showcase">
+          <div class="showcase-tabs" role="tablist" aria-label="ShadowHorn UI Modules">
+            <button class="showcase-tab active" role="tab" aria-selected="true" data-screen="dashboard">Dashboard</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-screen="collection">OSINT Collection</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-screen="cti">Threat Intel (CTI)</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-screen="graph">Cytoscape Graph</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-screen="correlation">AI Correlation</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-screen="reports">PDF Reports</button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-screen="preview">Data Preview</button>
           </div>
-          <pre id="installCmd">git clone https://github.com/ShadowHorn-io/ShadowHorn.git
-cd ShadowHorn
-cp .env.example .env
-docker compose up -d</pre>
+
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-url" id="showcaseUrl">http://localhost:8080/dashboard</div>
+              <button class="zoom-hint" type="button" data-lightbox-trigger="showcase">⤢ Zoom</button>
+            </div>
+            <div class="browser-screen" data-lightbox-trigger="showcase">
+              <img
+                id="showcaseImg"
+                src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/Dashboard.png"
+                alt="ShadowHorn Command Dashboard screenshot"
+                width="1280"
+                height="720"
+              />
+            </div>
+            <div class="browser-caption">
+              <div>
+                <strong id="showcaseTitle">Command Dashboard</strong> —
+                <span id="showcaseDesc">Real-time API collector health pills, profile &amp; correlation counters, recent activity stream, and 14-day investigation trend chart.</span>
+              </div>
+              <a href="docs.html#walkthrough" style="color: var(--cyan); font-weight: 600; white-space: nowrap;">Full Walkthrough →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Ribbon -->
+    <section class="metrics-section">
+      <div class="container">
+        <div class="metrics-grid reveal">
+          <div class="metric-card">
+            <div class="metric-num">8</div>
+            <div class="metric-label">OSINT Data Collectors</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">6</div>
+            <div class="metric-label">CTI Intelligence Feeds</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">0–100</div>
+            <div class="metric-label">Unified IOC Threat Score</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">6 + 1</div>
+            <div class="metric-label">Free Cloud &amp; Offline AI Models</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">$0</div>
+            <div class="metric-label">MIT Open-Source Forever</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable 14 Intelligence Sources -->
+    <section class="section section-divider" id="sources">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Unified Intelligence Fabric</span>
+          <h2>14 Built-In OSINT &amp; Threat Intel Integrations</h2>
+          <p>Investigate usernames, emails, full names, IPs, domains, URLs, file hashes, and CVEs in one workspace — built around zero-cost and generous free-tier APIs.</p>
         </div>
 
-        <div class="video-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/SGoNOTvT9C0"
-            title="ShadowHorn Installation and Basic Usage Guide"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy">
-          </iframe>
+        <div class="filter-bar reveal" role="group" aria-label="Filter intelligence sources">
+          <button class="filter-btn active" type="button" data-filter="all">All Sources (14)</button>
+          <button class="filter-btn" type="button" data-filter="osint">OSINT Collectors (8)</button>
+          <button class="filter-btn" type="button" data-filter="cti">CTI Feeds (6)</button>
+          <button class="filter-btn" type="button" data-filter="nokey">No API Key Required</button>
+        </div>
+
+        <div class="sources-grid reveal">
+          <!-- 8 OSINT Collectors -->
+          <article class="source-card" data-category="osint" data-tier="free">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/github.png" alt="GitHub" loading="lazy" />
+                <h3>GitHub</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Enumerates user profiles, repositories, stars, followers, bio metadata, and public activity timelines.</p>
+            <div class="source-meta"><span>Read-only PAT</span><span class="badge badge-key">Free Token</span></div>
+          </article>
+
+          <article class="source-card" data-category="osint" data-tier="free">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/twitter.png" alt="Twitter / X" loading="lazy" />
+                <h3>Twitter / X</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Collects public account metadata, follower metrics, and recent posts via Twitter API Bearer Token.</p>
+            <div class="source-meta"><span>Bearer Token</span><span class="badge badge-key">Free Tier</span></div>
+          </article>
+
+          <article class="source-card" data-category="osint" data-tier="nokey">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/reddit.png" alt="Reddit" loading="lazy" />
+                <h3>Reddit</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Gathers user posts, comment histories, subreddit interests, and karma timelines for behavioral profiling.</p>
+            <div class="source-meta"><span>Public OSINT</span><span class="badge badge-free">No Key Needed</span></div>
+          </article>
+
+          <article class="source-card" data-category="osint" data-tier="nokey">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/medium.png" alt="Medium" loading="lazy" />
+                <h3>Medium</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Discovers author profiles, published technical writeups, topics, and cross-linked social handles.</p>
+            <div class="source-meta"><span>Public OSINT</span><span class="badge badge-free">No Key Needed</span></div>
+          </article>
+
+          <article class="source-card" data-category="osint" data-tier="nokey">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/stack-overflow.png" alt="StackOverflow" loading="lazy" />
+                <h3>StackOverflow</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Extracts developer reputation, asked questions, answers, and technical stack footprints.</p>
+            <div class="source-meta"><span>Public OSINT</span><span class="badge badge-free">No Key Needed</span></div>
+          </article>
+
+          <article class="source-card" data-category="osint" data-tier="nokey">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/snapchat.png" alt="Snapchat" loading="lazy" />
+                <h3>Snapchat</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Checks public Snapchat profiles and supports per-platform handle syntax for alias correlation.</p>
+            <div class="source-meta"><span>Public OSINT</span><span class="badge badge-free">No Key Needed</span></div>
+          </article>
+
+          <article class="source-card" data-category="osint" data-tier="nokey">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/duckduckgo.png" alt="DuckDuckGo" loading="lazy" />
+                <h3>DuckDuckGo</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Runs automated web search and dork-style OSINT queries to surface external mentions and links.</p>
+            <div class="source-meta"><span>Search Intel</span><span class="badge badge-free">No Key Needed</span></div>
+          </article>
+
+          <article class="source-card" data-category="osint" data-tier="free">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/icons/breachDirectory.png" alt="BreachDirectory" loading="lazy" />
+                <h3>BreachDirectory</h3>
+              </div>
+              <span class="badge badge-osint">OSINT</span>
+            </div>
+            <p>Correlates email and username targets against breach indicators and credential exposure records.</p>
+            <div class="source-meta"><span>RapidAPI (Optional)</span><span class="badge badge-key">API Key</span></div>
+          </article>
+
+          <!-- 6 CTI Feeds -->
+          <article class="source-card" data-category="cti" data-tier="free">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/virustotal.png" alt="VirusTotal" loading="lazy" />
+                <h3>VirusTotal</h3>
+              </div>
+              <span class="badge badge-cti">CTI</span>
+            </div>
+            <p>Malware detections, URL scanning, domain reputation, and file hash lookups across 60+ AV engines.</p>
+            <div class="source-meta"><span>500 lookups/day</span><span class="badge badge-key">Free Key</span></div>
+          </article>
+
+          <article class="source-card" data-category="cti" data-tier="free">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/shodan.png" alt="Shodan" loading="lazy" />
+                <h3>Shodan</h3>
+              </div>
+              <span class="badge badge-cti">CTI</span>
+            </div>
+            <p>Open ports, banners, exposed services, known CVEs, ASN, and geolocation for IP and domain IOCs.</p>
+            <div class="source-meta"><span>Free account key</span><span class="badge badge-key">Free Key</span></div>
+          </article>
+
+          <article class="source-card" data-category="cti" data-tier="free">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/abuseipdb.png" alt="AbuseIPDB" loading="lazy" />
+                <h3>AbuseIPDB</h3>
+              </div>
+              <span class="badge badge-cti">CTI</span>
+            </div>
+            <p>Aggregated IP abuse confidence scores, historical report counts, ISP ownership, and geolocation.</p>
+            <div class="source-meta"><span>1,000 checks/day</span><span class="badge badge-key">Free Key</span></div>
+          </article>
+
+          <article class="source-card" data-category="cti" data-tier="free">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/alienvault.png" alt="AlienVault OTX" loading="lazy" />
+                <h3>AlienVault OTX</h3>
+              </div>
+              <span class="badge badge-cti">CTI</span>
+            </div>
+            <p>Community threat pulses, adversary associations, malware families, and passive DNS context.</p>
+            <div class="source-meta"><span>10,000 req/day</span><span class="badge badge-key">Free Key</span></div>
+          </article>
+
+          <article class="source-card" data-category="cti" data-tier="nokey">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/abusech.png" alt="abuse.ch" loading="lazy" />
+                <h3>abuse.ch Suite</h3>
+              </div>
+              <span class="badge badge-cti">CTI</span>
+            </div>
+            <p>Real-time ThreatFox, URLhaus, and MalwareBazaar lookups plus live malware &amp; IOC feeds.</p>
+            <div class="source-meta"><span>Unlimited public API</span><span class="badge badge-free">No Key Needed</span></div>
+          </article>
+
+          <article class="source-card" data-category="cti" data-tier="nokey">
+            <div class="source-top">
+              <div class="source-id">
+                <img class="source-icon" src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/nvd.png" alt="NVD / CVE" loading="lazy" />
+                <h3>NVD / CVE</h3>
+              </div>
+              <span class="badge badge-cti">CTI</span>
+            </div>
+            <p>Keyword CVE search, CVSS scoring, vulnerability summaries, and affected product mapping.</p>
+            <div class="source-meta"><span>~50 req / 30s</span><span class="badge badge-free">No Key Needed</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pipeline + Interactive Investigation Simulator -->
+    <section class="section section-divider" id="pipeline">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">End-to-End Architecture</span>
+          <h2>From Raw Signals to Stakeholder-Ready Reports</h2>
+          <p>Every investigation follows a structured four-stage pipeline backed by MongoDB 7, multi-threaded collectors, and Cytoscape graph rendering.</p>
+        </div>
+
+        <div class="pipeline-steps reveal">
+          <div class="step-card">
+            <span class="step-num">01 / COLLECT</span>
+            <h3>Multi-Handle OSINT</h3>
+            <p>Target one handle globally or map per-platform aliases via <code>generic=main;github=gh;reddit=rd</code>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02 / ENRICH</span>
+            <h3>6-Feed CTI Scoring</h3>
+            <p>Group IPs, domains, hashes, URLs, and CVEs into Investigations with unified 0–100 severity scores.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03 / CORRELATE</span>
+            <h3>AI Deep Clean</h3>
+            <p>Strip false positives and resolve cross-platform identities using free OpenRouter LLMs or offline FLAN.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04 / DELIVER</span>
+            <h3>Graphs &amp; PDFs</h3>
+            <p>Explore interactive OSINT/CTI Cytoscape graphs and export dark-themed PDF or structured JSON reports.</p>
+          </div>
+        </div>
+
+        <div class="demo-split reveal">
+          <div class="panel">
+            <h3 class="panel-title">Interactive Investigation Preview</h3>
+            <p class="panel-sub">Switch between OSINT Profiling and CTI IOC Triage to inspect ShadowHorn's query syntax and scoring output.</p>
+
+            <div class="sim-tabs">
+              <button class="sim-tab active" type="button" data-sim="osint">OSINT Profiling</button>
+              <button class="sim-tab" type="button" data-sim="cti">CTI IOC Lookup</button>
+            </div>
+
+            <div class="sim-presets" id="simPresets"></div>
+
+            <div class="sim-terminal">
+              <div id="simOutput"></div>
+              <div class="score-bar-wrap">
+                <div class="score-header">
+                  <span id="simScoreLabel">Score</span>
+                  <strong id="simScoreVal">—</strong>
+                </div>
+                <div class="score-track">
+                  <div class="score-fill" id="simScoreFill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Architecture &amp; Data Flow</h3>
+            <p class="panel-sub">Click the workflow diagram below to inspect the full collection-to-reporting architecture in high resolution.</p>
+            <div class="workflow-card" data-lightbox-trigger="workflow">
+              <img
+                src="https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/src/assets/README_imgs/Workflow.png"
+                alt="ShadowHorn end-to-end OSINT and CTI workflow diagram"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Correlation Engine + Comparison -->
+    <section class="section section-divider" id="ai">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">AI Correlation Engine</span>
+          <h2>Cloud Free-Tier Models or 100% Offline Local FLAN</h2>
+          <p>Run reasoning-heavy identity correlation via OpenRouter's free model catalog — or build with <code>INSTALL_LOCAL_AI=true</code> for air-gapped, completely offline inference.</p>
+        </div>
+
+        <div class="modes-grid reveal">
+          <div class="mode-card">
+            <h3>Fast Mode</h3>
+            <p>Low-latency executive synthesis using condensed platform context for rapid initial triage.</p>
+          </div>
+          <div class="mode-card">
+            <h3>Deep Mode</h3>
+            <p>Full multi-platform context correlation recommended for comprehensive final investigations.</p>
+          </div>
+          <div class="mode-card">
+            <h3>Deep Clean Mode</h3>
+            <p>Cleans and deduplicates each platform's raw JSON individually before cross-source correlation.</p>
+          </div>
+          <div class="mode-card">
+            <h3>Self-Defined Mode</h3>
+            <p>Supply a custom analyst prompt to steer correlation toward threat modeling, attribution, or exposure.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal" style="margin-bottom: 52px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Provider</th>
+                <th>Engine</th>
+                <th>Cost</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DeepSeek V3.1 Nex N1</strong></td>
+                <td>Nex AGI</td>
+                <td>OpenRouter</td>
+                <td><span class="badge badge-free">Free</span></td>
+                <td>Agent workflows, structured correlation, tooling</td>
+              </tr>
+              <tr>
+                <td><strong>DeepSeek R1T2 Chimera</strong></td>
+                <td>TNG</td>
+                <td>OpenRouter</td>
+                <td><span class="badge badge-free">Free</span></td>
+                <td>Long-context deep reasoning across large profiles</td>
+              </tr>
+              <tr>
+                <td><strong>DeepSeek R1T Chimera</strong></td>
+                <td>TNG</td>
+                <td>OpenRouter</td>
+                <td><span class="badge badge-free">Free</span></td>
+                <td>Balanced general-purpose OSINT correlation</td>
+              </tr>
+              <tr>
+                <td><strong>DeepSeek R1 0528</strong></td>
+                <td>DeepSeek</td>
+                <td>OpenRouter</td>
+                <td><span class="badge badge-free">Free</span></td>
+                <td>High-reasoning analysis with open chain-of-thought</td>
+              </tr>
+              <tr>
+                <td><strong>gpt-oss-120b / 20b</strong></td>
+                <td>OpenAI</td>
+                <td>OpenRouter</td>
+                <td><span class="badge badge-free">Free</span></td>
+                <td>Heavy MoE reasoning (120b) or lower-latency triage (20b)</td>
+              </tr>
+              <tr>
+                <td><strong>Local FLAN (<code>flan-t5-small</code>)</strong></td>
+                <td>Local Container</td>
+                <td>Offline Torch</td>
+                <td><span class="badge badge-osint">100% Offline</span></td>
+                <td>Privacy-sensitive or air-gapped investigations (no external LLM calls)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="section-header reveal" style="margin-bottom: 28px;">
+          <span class="section-kicker">Why ShadowHorn</span>
+          <h2>One Unified Workspace Instead of Five Disconnected Tools</h2>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>ShadowHorn</th>
+                <th>CLI Username Scrapers</th>
+                <th>Commercial CTI Suites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Multi-Platform OSINT + Alias Mapping</td>
+                <td class="check-yes">✓ 8 platforms + UI</td>
+                <td class="check-part">◐ Raw terminal list</td>
+                <td class="check-no">✕ Usually separate</td>
+              </tr>
+              <tr>
+                <td>Multi-Feed CTI IOC Enrichment &amp; Case Investigations</td>
+                <td class="check-yes">✓ 6 feeds + 0–100 score</td>
+                <td class="check-no">✕ Not included</td>
+                <td class="check-yes">✓ Enterprise tier</td>
+              </tr>
+              <tr>
+                <td>AI Entity Correlation (Cloud + Offline Local FLAN)</td>
+                <td class="check-yes">✓ Built-in (4 modes)</td>
+                <td class="check-no">✕ Manual review</td>
+                <td class="check-part">◐ Paid add-on</td>
+              </tr>
+              <tr>
+                <td>Interactive Dual OSINT / CTI Cytoscape Graph</td>
+                <td class="check-yes">✓ Included</td>
+                <td class="check-no">✕ None</td>
+                <td class="check-yes">✓ Paid license</td>
+              </tr>
+              <tr>
+                <td>Dark-Themed PDF &amp; JSON Executive Reports</td>
+                <td class="check-yes">✓ One-click export</td>
+                <td class="check-no">✕ Raw text / CSV</td>
+                <td class="check-yes">✓ Included</td>
+              </tr>
+              <tr>
+                <td>Self-Hosted &amp; MIT Open-Source</td>
+                <td class="check-yes">✓ Free forever ($0)</td>
+                <td class="check-yes">✓ Open-source</td>
+                <td class="check-no">✕ $$$ / SaaS lock-in</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deployment & Quick Start -->
+    <section class="section section-divider" id="deploy">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Self-Hosted Deployment</span>
+          <h2>Up and Running in Minutes</h2>
+          <p>Runs as three clean Docker containers — Nginx React frontend (~73 MB), Python Flask backend (~403 MB), and MongoDB 7 (~878 MB) — totaling ~1.35 GB.</p>
+        </div>
+
+        <div class="reveal" style="max-width: 880px; margin: 0 auto;">
+          <div class="code-tabs" role="tablist">
+            <button class="code-tab active" type="button" data-code-tab="pane-docker">Docker (Standard)</button>
+            <button class="code-tab" type="button" data-code-tab="pane-local-ai">Docker + Offline FLAN AI</button>
+            <button class="code-tab" type="button" data-code-tab="pane-linux">Manual (Linux / macOS)</button>
+            <button class="code-tab" type="button" data-code-tab="pane-win">Manual (Windows)</button>
+          </div>
+
+          <div class="code-card">
+            <div class="code-pane active" id="pane-docker">
+              <div class="code-head">
+                <span>Standard Build (OpenRouter AI • ~1.35 GB total)</span>
+                <button class="copy-btn" type="button" data-copy-target="cmd-docker">Copy</button>
+              </div>
+              <pre class="code-body" id="cmd-docker">git clone https://github.com/ShadowHorn-io/ShadowHorn.git
+cd ShadowHorn
+docker compose build
+docker compose up -d
+
+# Open http://localhost:8080</pre>
+            </div>
+
+            <div class="code-pane" id="pane-local-ai">
+              <div class="code-head">
+                <span>Offline AI Build (Includes Torch + flan-t5-small • ~6.55 GB total)</span>
+                <button class="copy-btn" type="button" data-copy-target="cmd-local-ai">Copy</button>
+              </div>
+              <pre class="code-body" id="cmd-local-ai">git clone https://github.com/ShadowHorn-io/ShadowHorn.git
+cd ShadowHorn
+INSTALL_LOCAL_AI=true docker compose build --no-cache
+GUNICORN_WORKERS=1 GUNICORN_TIMEOUT=600 docker compose up -d
+
+# Open http://localhost:8080 (requires 4 GB+ free RAM)</pre>
+            </div>
+
+            <div class="code-pane" id="pane-linux">
+              <div class="code-head">
+                <span>Manual Dev Setup (Python 3.13+, Node.js 22+, MongoDB 7)</span>
+                <button class="copy-btn" type="button" data-copy-target="cmd-linux">Copy</button>
+              </div>
+              <pre class="code-body" id="cmd-linux">git clone https://github.com/ShadowHorn-io/ShadowHorn.git
+cd ShadowHorn
+
+# Terminal 1 — Backend
+cd backend &amp;&amp; python3 -m venv venv &amp;&amp; source venv/bin/activate
+pip install -r requirements.txt
+python app.py
+
+# Terminal 2 — Frontend (http://localhost:5173)
+npm install &amp;&amp; npm run dev</pre>
+            </div>
+
+            <div class="code-pane" id="pane-win">
+              <div class="code-head">
+                <span>Manual Dev Setup (Windows PowerShell)</span>
+                <button class="copy-btn" type="button" data-copy-target="cmd-win">Copy</button>
+              </div>
+              <pre class="code-body" id="cmd-win">git clone https://github.com/ShadowHorn-io/ShadowHorn.git
+cd ShadowHorn
+
+# Terminal 1 — Backend
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate
+pip install -r requirements.txt
+python app.py
+
+# Terminal 2 — Frontend (http://localhost:5173)
+npm install
+npm run dev</pre>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>First Login:</strong> Open <code>http://localhost:8080</code> and sign in with default credentials
+            <code>shadowhorn</code> / <code>ShadowHorn@2026</code> (you will be prompted to set a new password immediately).
+            Then configure optional free-tier API keys under <strong>Settings → API Key Configuration</strong> — or start immediately with zero-key sources (<code>abuse.ch</code>, <code>NVD</code>, <code>Reddit</code>, <code>DuckDuckGo</code>, <code>Medium</code>, <code>StackOverflow</code>).
+            <a href="docs.html#api-keys" style="color: var(--cyan); font-weight: 600;">See Full API Key Guide →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Walkthrough + Community -->
+    <section class="section section-divider" id="community">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">See It In Action</span>
+          <h2>Installation &amp; Investigation Walkthrough</h2>
+          <p>Watch a step-by-step demonstration of installing ShadowHorn, configuring free-tier API keys, running OSINT &amp; CTI lookups, and exporting reports.</p>
+        </div>
+
+        <div class="reveal" style="max-width: 860px; margin: 0 auto 56px;">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/SGoNOTvT9C0"
+              title="ShadowHorn Installation and Basic Usage Guide"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="community-grid reveal" style="margin-bottom: 56px;">
+          <a class="community-card" href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">
+            <span class="badge badge-cti" style="width: fit-content;">Community</span>
+            <h3>Shadow HNR Discord</h3>
+            <p>Get setup help in <code>#installation-help</code>, request new OSINT/CTI collectors in <code>#feature-requests</code>, and share tactics with fellow researchers.</p>
+            <span class="community-link">Join Discord Server →</span>
+          </a>
+
+          <a class="community-card" href="https://github.com/ShadowHorn-io/ShadowHorn/issues" target="_blank" rel="noopener">
+            <span class="badge badge-osint" style="width: fit-content;">Open Source</span>
+            <h3>Contribute &amp; Request Collectors</h3>
+            <p>ShadowHorn is MIT-licensed and welcomes PRs for new OSINT platforms, CTI feeds, export formats, and UI enhancements.</p>
+            <span class="community-link">Open an Issue or PR →</span>
+          </a>
+
+          <a class="community-card" href="docs.html">
+            <span class="badge badge-free" style="width: fit-content;">Guide</span>
+            <h3>Complete Documentation</h3>
+            <p>Browse the 11-page UI walkthrough, free-tier API key setup links, Docker commands, and troubleshooting guide.</p>
+            <span class="community-link">Read Full Docs →</span>
+          </a>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="cta-banner reveal">
+          <h2>Ready to Map Hidden Connections Faster?</h2>
+          <p>Star ShadowHorn on GitHub to follow upcoming collectors, STIX exports, and pre-built container releases — completely free and self-hosted.</p>
+          <div class="hero-ctas" style="margin-bottom: 0;">
+            <a class="btn btn-primary btn-lg" href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">
+              Star ShadowHorn on GitHub (★ <span data-gh-stars>15</span>)
+            </a>
+            <a class="btn btn-secondary btn-lg" href="docs.html">Explore Documentation</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <strong>ShadowHorn</strong> — MIT-licensed open-source OSINT &amp; CTI platform created by
-        <a href="https://furious-05.github.io/" target="_blank" rel="noopener" style="color: #67e8f9;">Muhammad Munib Nawaz</a>.
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="./" style="margin-bottom: 12px;">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="ft-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 14L48 21V33C48 43.5 41 51.5 32 55C23 51.5 16 43.5 16 33V21L32 14Z" stroke="url(#ft-grad)" stroke-width="3.2" fill="#0d1526"/>
+              <circle cx="32" cy="34" r="3" fill="#22d3ee"/>
+            </svg>
+            <span>ShadowHorn</span>
+          </a>
+          <p style="font-size: 0.87rem; max-width: 320px;">
+            Free, open-source OSINT &amp; Cyber Threat Intelligence platform built for security researchers, investigators, and threat analysts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#platform">Platform Explorer</a></li>
+            <li><a href="#sources">OSINT &amp; CTI Sources</a></li>
+            <li><a href="#ai">AI Correlation Engine</a></li>
+            <li><a href="#deploy">Docker Deployment</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="docs.html#installation">Installation Guide</a></li>
+            <li><a href="docs.html#api-keys">Free-Tier API Keys</a></li>
+            <li><a href="docs.html#walkthrough">11-Page UI Walkthrough</a></li>
+            <li><a href="docs.html#troubleshooting">Troubleshooting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/ShadowHorn-io" target="_blank" rel="noopener">ShadowHorn-io Org</a></li>
+            <li><a href="https://github.com/ShadowHorn-io/ShadowHorn/releases" target="_blank" rel="noopener">Releases (v1.0.0)</a></li>
+            <li><a href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">Discord Community</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">GitHub Repo</a>
-        <a href="https://github.com/ShadowHorn-io" target="_blank" rel="noopener">Organization</a>
-        <a href="https://github.com/ShadowHorn-io/ShadowHorn/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">Discord</a>
+
+      <div class="footer-bottom">
+        <div>MIT Licensed • Built by <a href="https://furious-05.github.io/" target="_blank" rel="noopener" style="color: var(--cyan);">Muhammad Munib Nawaz</a> &amp; the Shadow HNR Team.</div>
+        <div>For educational and authorized security research only.</div>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.getElementById("copyCmd").addEventListener("click", function () {
-      var text = document.getElementById("installCmd").textContent;
-      navigator.clipboard.writeText(text).then(function () {
-        var btn = document.getElementById("copyCmd");
-        btn.textContent = "Copied!";
-        setTimeout(function () { btn.textContent = "Copy"; }, 1800);
-      });
-    });
-  </script>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightboxCap">ShadowHorn Preview</span>
+        <button class="lightbox-close" id="lightboxClose" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightboxImg" src="" alt="ShadowHorn enlarged preview" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
